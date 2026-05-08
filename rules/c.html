@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIPDS - Tactical Command Dashboard</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Courier+Prime:wght@400;700&display=swap');
+
+    body {
+      font-family: 'Courier Prime', monospace;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f1e 100%);
+      color: white; min-height: 100vh; overflow-x: hidden;
+    }
+    .orbitron { font-family: 'Orbitron', sans-serif; letter-spacing: 2px; }
+
+    /* Animated Grid Background */
+    .grid-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .scan-line { position: absolute; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent); animation: scan 6s infinite ease-in-out; }
+    @keyframes scan { 0%, 100% { top: 0%; opacity: 0; } 50% { opacity: 0.5; } 100% { top: 100%; } }
+
+    /* Glassmorphism & Cards */
+    .mission-card { 
+      background: rgba(15, 15, 30, 0.6); 
+      backdrop-filter: blur(10px); 
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      transition: all 0.4s ease;
+    }
+    .mission-card:hover { 
+      border-color: #d4af37; 
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.2); 
+      transform: translateY(-5px);
+    }
+
+    .top-nav { background: rgba(10, 14, 39, 0.9); border-bottom: 2px solid rgba(212, 175, 55, 0.3); backdrop-filter: blur(15px); z-index: 100; }
+    .nav-link { color: rgba(212, 175, 55, 0.6); transition: all 0.3s; font-size: 0.75rem; }
+    .nav-link.active, .nav-link:hover { color: #ffd700; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+
+    .pulse-dot { width: 8px; height: 8px; background: #d4af37; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+
+    .gold-gradient-text { background: linear-gradient(135deg, #d4af37, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  </style>
+</head>
+<body>
+
+  <div class="grid-bg"><div class="scan-line"></div></div>
+
+  <!-- TOP NAVIGATION -->
+  <nav class="top-nav sticky top-0 px-6 py-4 flex justify-between items-center relative z-50">
+    <div class="flex items-center gap-4">
+      <h1 class="orbitron font-black text-2xl gold-gradient-text">NIPDS</h1>
+      <div class="h-6 w-[1px] bg-yellow-700/30"></div>
+      <span class="text-[10px] orbitron tracking-[4px] text-gray-500 uppercase hidden md:block">Tactical Dashboard</span>
+    </div>
+    <div class="flex gap-8">
+      <a href="#" class="nav-link active orbitron font-bold">OVERVIEW</a>
+      <a href="#" class="nav-link orbitron font-bold">INTEL</a>
+      <a href="#" class="nav-link orbitron font-bold">OPS</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="pulse-dot"></span>
+      <span class="text-[10px] orbitron text-yellow-600">ENCRYPTED</span>
+    </div>
+  </nav>
+
+  <!-- MAIN DASHBOARD CONTENT -->
+  <main class="relative z-10 p-6 md:p-10 max-w-7xl mx-auto">
+    
+    <!-- STATS ROW -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="mission-card p-6 rounded-lg flex flex-col">
+        <label class="text-[9px] text-yellow-600 orbitron mb-1">ACTIVE AGENTS</label>
+        <span class="text-3xl orbitron font-black text-white">007</span>
+      </div>
+      <div class="mission-card p-6 rounded-lg flex flex-col">
+        <label class="text-[9px] text-yellow-600 orbitron mb-1">THREAT LEVEL</label>
+        <span class="text-3xl orbitron font-black text-red-500">CRITICAL</span>
+      </div>
+      <div class="mission-card p-6 rounded-lg flex flex-col">
+        <label class="text-[9px] text-yellow-600 orbitron mb-1">DATA UPLINK</label>
+        <span class="text-3xl orbitron font-black text-white">94%</span>
+      </div>
+      <div class="mission-card p-6 rounded-lg flex flex-col">
+        <label class="text-[9px] text-yellow-600 orbitron mb-1">GLOBAL OPS</label>
+        <span class="text-3xl orbitron font-black text-white">24</span>
+      </div>
+    </div>
+
+    <!-- CHARTS GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+      
+      <!-- LINE CHART: FIELD ACTIVITY -->
+      <div class="lg:col-span-2 mission-card p-8 rounded-lg">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="orbitron text-sm font-bold gold-gradient-text uppercase">Field Activity Protocol</h3>
+          <i data-lucide="activity" class="text-yellow-600 w-4 h-4"></i>
+        </div>
+        <canvas id="lineChart" height="200"></canvas>
+      </div>
+
+      <!-- PIE CHART: RESOURCE ALLOCATION -->
+      <div class="mission-card p-8 rounded-lg">
+        <h3 class="orbitron text-sm font-bold gold-gradient-text uppercase mb-6">Resource Allocation</h3>
+        <canvas id="pieChart"></canvas>
+      </div>
+
+      <!-- BAR CHART: REGIONAL THREATS -->
+      <div class="lg:col-span-3 mission-card p-8 rounded-lg">
+        <h3 class="orbitron text-sm font-bold gold-gradient-text uppercase mb-6">Regional Threat Assessment</h3>
+        <canvas id="barChart" height="80"></canvas>
+      </div>
+
+    </div>
+
+    <!-- ACTION FOOTER -->
+    <div class="flex justify-center">
+      <button onclick="this.innerHTML='PROCESSING...'; setTimeout(()=>this.innerHTML='PROTOCOL REFRESHED ✓', 2000)" class="px-10 py-4 bg-gradient-to-r from-[#d4af37] to-[#ffd700] text-[#0a0e27] orbitron font-black text-xs uppercase transition-all hover:scale-[1.05] shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+        INITIATE SYSTEM REFRESH
+      </button>
+    </div>
+
+    <footer class="mt-12 text-center text-[9px] text-gray-700 orbitron tracking-[8px] uppercase">
+      Secure Link Established // Node: 77-Alpha
+    </footer>
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    const goldColor = '#d4af37';
+    const goldGlow = '#ffd700';
+    const darkBg = 'rgba(15, 15, 30, 0.8)';
+
+    // Global Chart Defaults
+    Chart.defaults.color = '#888';
+    Chart.defaults.font.family = "'Courier Prime', monospace";
+
+    // LINE CHART
+    new Chart(document.getElementById('lineChart'), {
+      type: 'line',
+      data: {
+        labels: ['0000', '0400', '0800', '1200', '1600', '2000', '2400'],
+        datasets: [{
+          label: 'SIGNAL STRENGTH',
+          data: [65, 59, 80, 81, 56, 85, 90],
+          borderColor: goldColor,
+          backgroundColor: 'rgba(212, 175, 55, 0.1)',
+          fill: true,
+          tension: 0.4,
+          borderWidth: 3,
+          pointBackgroundColor: goldGlow
+        }]
+      },
+      options: { 
+        plugins: { legend: { display: false } },
+        scales: { y: { grid: { color: 'rgba(212, 175, 55, 0.05)' } }, x: { grid: { display: false } } }
+      }
+    });
+
+    // PIE CHART
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: {
+        labels: ['CYBER', 'COVERT', 'TACTICAL'],
+        datasets: [{
+          data: [45, 25, 30],
+          backgroundColor: [goldColor, '#9a7b2c', '#6d561e'],
+          borderColor: '#0a0e27',
+          borderWidth: 2
+        }]
+      },
+      options: { plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // BAR CHART
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels: ['EUROPE', 'ASIA', 'AMERICAS', 'AFRICA', 'PACIFIC'],
+        datasets: [{
+          label: 'THREAT MULTIPLIER',
+          data: [12, 19, 15, 8, 12],
+          backgroundColor: goldColor,
+          hoverBackgroundColor: goldGlow,
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: { 
+          y: { beginAtZero: true, grid: { color: 'rgba(212, 175, 55, 0.05)' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

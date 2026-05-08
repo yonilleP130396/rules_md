@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>007 - Agent Briefing</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Courier+Prime:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body, .bond-wrapper {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Courier Prime', monospace;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f1e 100%);
+      overflow: hidden;
+    }
+
+    .bond-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    /* Animated background */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .grid-line {
+      position: absolute;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+      animation: scan 8s infinite;
+    }
+
+    .grid-line-h {
+      width: 100%;
+      height: 2px;
+    }
+
+    .grid-line-v {
+      width: 2px;
+      height: 100%;
+    }
+
+    @keyframes scan {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    /* Fade in effect */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+    }
+
+    @keyframes rotate-barrel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 5rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      animation: slideInLeft 1s ease-out;
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.8), 0 0 60px rgba(212, 175, 55, 0.4);
+    }
+
+    .agent-number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 7rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #d4af37, #ffd700, #d4af37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slideInRight 1.2s ease-out;
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+      letter-spacing: 6px;
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      animation: fadeInUp 1.4s ease-out;
+      color: rgba(212, 175, 55, 0.9);
+    }
+
+    .barrel-roll {
+      display: inline-block;
+      animation: rotate-barrel 2s linear infinite;
+    }
+
+    /* Divider line */
+    .gold-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      animation: fadeInUp 1.6s ease-out;
+    }
+
+    /* Mission cards */
+    .mission-card {
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      background: rgba(15, 15, 30, 0.6);
+      backdrop-filter: blur(10px);
+      animation: fadeInUp 1.8s ease-out backwards;
+      transition: all 0.4s ease;
+      position: relative;
+      
+    }
+
+    .mission-card:hover {
+      border-color: #d4af37;
+      background: rgba(15, 15, 30, 0.9);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.4), inset 0 0 20px rgba(212, 175, 55, 0.1);
+      transform: translateY(-5px);
+    }
+
+    .mission-card:nth-child(1) { animation-delay: 2s; }
+    .mission-card:nth-child(2) { animation-delay: 2.2s; }
+    .mission-card:nth-child(3) { animation-delay: 2.4s; }
+
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+      border: 2px solid rgba(212, 175, 55, 0.4);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* CTA Button */
+    .cta-button {
+      background: linear-gradient(135deg, #d4af37, #ffd700);
+      color: #0a0e27;
+      font-weight: 700;
+      padding: 1rem 3rem;
+      border: none;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative;
+      font-family: 'Orbitron', sans-serif;
+      animation: fadeInUp 2.6s ease-out;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    }
+
+    .cta-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .cta-button:active {
+      transform: scale(0.98);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: rgba(212, 175, 55, 0.6);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      animation: fadeInUp 2.8s ease-out;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #d4af37;
+      border-radius: 50%;
+      margin: 0 6px;
+      animation: pulse-gold 2s infinite;
+    }
+    
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body>
+  <div class="animated-bg">
+   <div class="grid-line grid-line-h" style="top: 15%; animation-delay: 0s;"></div>
+   <div class="grid-line grid-line-h" style="top: 35%; animation-delay: 1s;"></div>
+   <div class="grid-line grid-line-h" style="top: 65%; animation-delay: 2s;"></div>
+   <div class="grid-line grid-line-v" style="left: 20%; animation-delay: 0.5s;"></div>
+   <div class="grid-line grid-line-v" style="left: 50%; animation-delay: 1.5s;"></div>
+   <div class="grid-line grid-line-v" style="left: 80%; animation-delay: 2.5s;"></div>
+  </div>
+  <div class="bond-wrapper">
+   <div class="content flex flex-col justify-center items-center min-h-full px-6 py-12">
+    <!-- Hero Section -->
+    <div class="text-center mb-12">
+     <div class="hero-title text-white mb-4">
+      AGENT ACCESS
+     </div>
+     <div class="agent-number mb-6">
+      NIPDS
+     </div>
+     <div class="subtitle text-white">
+      SECURE AUTHENTICATION PROTOCOL
+     </div>
+    </div><!-- Divider -->
+    <div class="gold-line w-24 mb-12"></div><!-- Login Form -->
+    <div class="mission-card rounded-lg p-8 w-full max-w-md">
+     <form id="loginForm">
+      <div><label for="agentId" style="display: block; color: #d4af37; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 0.5rem; font-weight: 700;">AGENT ID</label> <input type="text" id="agentId" placeholder="Enter your agent designation" style="width: 100%; padding: 0.75rem; background: rgba(212, 175, 55, 0.1); border: 2px solid rgba(212, 175, 55, 0.4); color: white; font-family: 'Courier Prime', monospace; letter-spacing: 1px; border-radius: 4px; transition: all 0.3s; font-size: 0.95rem;" required>
+      </div>
+      <div><label for="clearanceCode" style="display: block; color: #d4af37; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 0.5rem; font-weight: 700;">CLEARANCE CODE</label> <input type="text" id="clearanceCode" placeholder="Enter clearance authorization" style="width: 100%; padding: 0.75rem; background: rgba(212, 175, 55, 0.1); border: 2px solid rgba(212, 175, 55, 0.4); color: white; font-family: 'Courier Prime', monospace; letter-spacing: 1px; border-radius: 4px; transition: all 0.3s; font-size: 0.95rem;" required>
+      </div><button type="button" id="authenticateBtn" class="cta-button rounded w-full" style="margin-top: 1rem;">AUTHENTICATE</button>
+     </form>
+     <div style="text-align: center; margin-top: 1.5rem; color: rgba(212, 175, 55, 0.6); font-size: 0.8rem; letter-spacing: 1px;">
+      NO ACTIVE SESSIONS DETECTED
+     </div>
+    </div><!-- Footer -->
+    <div class="footer w-full" style="margin-top: 3rem;">
+     <span class="pulse-dot"></span> AWAITING AUTHORIZATION <span class="pulse-dot"></span>
+    </div>
+   </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // Handle form submission
+      const loginForm = document.getElementById('loginForm');
+      const agentIdInput = document.getElementById('agentId');
+      const clearanceCodeInput = document.getElementById('clearanceCode');
+      const submitBtn = document.querySelector('.cta-button');
+
+      // Add focus effects to inputs
+      [agentIdInput, clearanceCodeInput].forEach(input => {
+        input.addEventListener('focus', function() {
+          this.style.borderColor = '#d4af37';
+          this.style.background = 'rgba(212, 175, 55, 0.15)';
+          this.style.boxShadow = '0 0 15px rgba(212, 175, 55, 0.3)';
+        });
+        input.addEventListener('blur', function() {
+          this.style.borderColor = 'rgba(212, 175, 55, 0.4)';
+          this.style.background = 'rgba(212, 175, 55, 0.1)';
+          this.style.boxShadow = 'none';
+        });
+      });
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const agentId = agentIdInput.value.trim();
+        const clearanceCode = clearanceCodeInput.value.trim();
+
+        if (!agentId || !clearanceCode) {
+          submitBtn.textContent = 'AUTHORIZATION FAILED';
+          submitBtn.style.background = 'linear-gradient(135deg, #d9534f, #c9302c)';
+          setTimeout(() => {
+            submitBtn.textContent = 'INITIATE PROTOCOL';
+            submitBtn.style.background = 'linear-gradient(135deg, #d4af37, #ffd700)';
+          }, 2000);
+          return;
+        }
+
+        // Success state
+        submitBtn.textContent = 'PROTOCOL INITIATED ✓';
+        submitBtn.style.pointerEvents = 'none';
+        submitBtn.style.opacity = '0.8';
+        
+        agentIdInput.disabled = true;
+        clearanceCodeInput.disabled = true;
+        agentIdInput.style.opacity = '0.6';
+        clearanceCodeInput.style.opacity = '0.6';
+      });
+
+      // Handle authenticate button
+      const authenticateBtn = document.getElementById('authenticateBtn');
+      authenticateBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        const agentId = agentIdInput.value.trim();
+        const clearanceCode = clearanceCodeInput.value.trim();
+
+        if (!agentId || !clearanceCode) {
+          authenticateBtn.textContent = 'AUTHENTICATION FAILED';
+          authenticateBtn.style.background = 'linear-gradient(135deg, #d9534f, #c9302c)';
+          setTimeout(() => {
+            authenticateBtn.textContent = 'AUTHENTICATE';
+            authenticateBtn.style.background = 'linear-gradient(135deg, #ffd700, #d4af37)';
+          }, 2000);
+          return;
+        }
+
+        // Success state
+        authenticateBtn.textContent = 'AUTHENTICATION COMPLETE ✓';
+        authenticateBtn.style.pointerEvents = 'none';
+        authenticateBtn.style.opacity = '0.8';
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f81ccd40066fedd',t:'MTc3ODE3MzQyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIPDS - Global Command</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Courier+Prime:wght@400;700&display=swap');
+
+    body {
+      font-family: 'Courier Prime', monospace;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f1e 100%);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .orbitron { font-family: 'Orbitron', sans-serif; letter-spacing: 2px; }
+
+    /* Animated Grid Background */
+    .grid-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+    .grid-line {
+      position: absolute;
+      background: rgba(212, 175, 55, 0.05);
+    }
+    @keyframes scan { 0%, 100% { opacity: 0; } 50% { opacity: 0.5; } }
+    .scan-line {
+      position: absolute; width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+      animation: scan 5s infinite;
+    }
+
+    /* Top Global Navigation Styling */
+    .top-nav {
+      background: rgba(10, 14, 39, 0.9);
+      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(15px);
+      z-index: 100;
+    }
+
+    .global-nav-link {
+      position: relative;
+      padding: 1rem 1.5rem;
+      color: rgba(212, 175, 55, 0.6);
+      font-size: 0.7rem;
+      font-weight: 700;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .global-nav-link:hover, .global-nav-link.active {
+      color: #ffd700;
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+    }
+
+    .global-nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    }
+
+    /* Mission Card Styling */
+    .mission-card {
+      background: rgba(15, 15, 30, 0.6);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      transition: all 0.4s ease;
+    }
+
+    .mission-card:hover {
+      border-color: #d4af37;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #d4af37, #ffd700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .pulse-dot {
+      width: 6px; height: 6px; background: #d4af37;
+      border-radius: 50%; display: inline-block;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+
+  </style>
+</head>
+<body class="flex flex-col">
+
+  <div class="grid-bg">
+    <div class="scan-line" style="top: 15%"></div>
+    <div class="grid-line w-full h-[1px]" style="top: 50%"></div>
+    <div class="grid-line w-[1px] h-full" style="left: 50%"></div>
+  </div>
+
+  <!-- TOP GLOBAL NAVIGATION (OTHER PAGES) -->
+  <nav class="top-nav sticky top-0">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+      <!-- Logo Section -->
+      <div class="flex items-center gap-4 py-4 md:py-0">
+        <div class="orbitron font-black text-2xl gold-gradient-text">NIPDS</div>
+        <div class="h-4 w-[1px] bg-yellow-700/50 hidden md:block"></div>
+        <div class="text-[9px] text-gray-500 tracking-[3px] hidden md:block">GLOBAL COMMAND</div>
+      </div>
+
+      <!-- Main Navigation Links -->
+      <div class="flex flex-wrap justify-center">
+        <a href="#" class="global-nav-link active orbitron">PROFILE</a>
+        <a href="#" class="global-nav-link orbitron">INTEL</a>
+        <a href="#" class="global-nav-link orbitron">MISSIONS</a>
+        <a href="#" class="global-nav-link orbitron">DATABASE</a>
+        <a href="#" class="global-nav-link orbitron">TERMINAL</a>
+      </div>
+
+      <!-- Status Indicator -->
+      <div class="hidden lg:flex items-center gap-4 py-4 md:py-0">
+        <div class="flex items-center gap-2">
+          <span class="pulse-dot"></span>
+          <span class="text-[9px] orbitron text-yellow-600">LINK: STABLE</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="relative z-10 flex-1 p-4 md:p-10 max-w-6xl w-full mx-auto">
+    
+    <!-- Header Section -->
+    <header class="mb-10 flex justify-between items-end border-b border-yellow-700/20 pb-6">
+      <div>
+        <h2 class="orbitron text-4xl font-black text-white uppercase tracking-tighter">
+          Agent <span class="gold-gradient-text">Profile</span>
+        </h2>
+        <p class="text-[10px] text-gray-500 uppercase mt-2 tracking-[2px]">Authorization: Level 7 Clearance</p>
+      </div>
+      <div class="text-right hidden sm:block">
+        <div class="text-[9px] text-yellow-700 uppercase font-bold mb-1">Session Protocol</div>
+        <div class="text-xs orbitron font-bold">X-99-ALPHA-ENCRYPTED</div>
+      </div>
+    </header>
+
+    <!-- INTERNAL PAGE TABS (SUB-PAGES) -->
+    <div class="flex gap-4 md:gap-10 border-b border-white/5 mb-10 overflow-x-auto">
+      <button onclick="showSubTab('overview')" id="sub-overview" class="sub-tab-btn active pb-4 text-[10px] orbitron font-bold text-yellow-500 border-b-2 border-yellow-500 whitespace-nowrap">01. OVERVIEW</button>
+      <button onclick="showSubTab('dossier')" id="sub-dossier" class="sub-tab-btn pb-4 text-[10px] orbitron font-bold text-gray-500 hover:text-yellow-400 transition-colors whitespace-nowrap">02. FULL DOSSIER</button>
+      <button onclick="showSubTab('arsenal')" id="sub-arsenal" class="sub-tab-btn pb-4 text-[10px] orbitron font-bold text-gray-500 hover:text-yellow-400 transition-colors whitespace-nowrap">03. ARSENAL</button>
+      <button onclick="showSubTab('history')" id="sub-history" class="sub-tab-btn pb-4 text-[10px] orbitron font-bold text-gray-500 hover:text-yellow-400 transition-colors whitespace-nowrap">04. OP-HISTORY</button>
+      <button onclick="showSubTab('comms')" id="sub-comms" class="sub-tab-btn pb-4 text-[10px] orbitron font-bold text-gray-500 hover:text-yellow-400 transition-colors whitespace-nowrap">05. SECURE COMMS</button>
+    </div>
+
+    <!-- CONTENT CARD -->
+    <div class="mission-card rounded-lg p-6 md:p-10">
+      <div id="sub-tab-content">
+        <!-- Default Content -->
+        <div class="grid lg:grid-cols-3 gap-10">
+          <div class="flex flex-col items-center">
+            <div class="w-48 h-48 border-2 border-yellow-500/30 p-2 mb-6 relative">
+              <div class="absolute inset-0 bg-yellow-500/5"></div>
+              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Bond" class="bg-slate-900 grayscale w-full h-full object-cover">
+              <!-- Corner Accents -->
+              <div class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-yellow-500"></div>
+              <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-right-2 border-yellow-500"></div>
+            </div>
+            <div class="text-center">
+              <p class="orbitron text-xl font-bold gold-gradient-text uppercase">Spectre-007</p>
+              <p class="text-[10px] text-gray-500 mt-1 uppercase tracking-widest italic">Operating Globally</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 space-y-8">
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-[9px] text-yellow-600 mb-2 font-bold tracking-tighter">AGENT DESIGNATION</label>
+                <div class="bg-white/5 p-4 border border-white/10 uppercase text-xs orbitron">James Bond</div>
+              </div>
+              <div>
+                <label class="block text-[9px] text-yellow-600 mb-2 font-bold tracking-tighter">BRANCH ASSIGNMENT</label>
+                <div class="bg-white/5 p-4 border border-white/10 uppercase text-xs orbitron">Double-O Section</div>
+              </div>
+            </div>
+            
+            <div class="p-6 border border-yellow-500/10 bg-yellow-500/5">
+              <h4 class="text-[10px] text-yellow-500 orbitron mb-3 uppercase tracking-widest font-bold">Briefing Summary:</h4>
+              <p class="text-xs text-gray-400 leading-relaxed italic">
+                Subject is highly skilled in covert infiltration, hand-to-hand combat, and advanced cryptography. Current directive is to maintain active surveillance in the Pacific sector. Proceed with caution.
+              </p>
+            </div>
+
+            <button id="authBtn" class="w-full py-4 bg-gradient-to-r from-[#d4af37] to-[#ffd700] text-[#0a0e27] orbitron font-black text-xs uppercase transition-all hover:scale-[1.01] shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+              INITIATE DATA SYNC
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-12 text-center text-[9px] text-gray-700 orbitron tracking-[6px] uppercase">
+      © 2026 NIPDS // SYSTEM.ACCESS_POINT_01
+    </footer>
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function showSubTab(tab) {
+      // Logic para palitan ang active tab style
+      document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'text-yellow-500', 'border-b-2', 'border-yellow-500');
+        btn.classList.add('text-gray-500');
+      });
+
+      const activeBtn = document.getElementById('sub-' + tab);
+      activeBtn.classList.add('active', 'text-yellow-500', 'border-b-2', 'border-yellow-500');
+      activeBtn.classList.remove('text-gray-500');
+
+      // (Dito pwede mong dagdagan ang logic para palitan ang text content)
+      console.log("Switching to sub-tab: " + tab);
+    }
+
+    // Micro-interaction for Button
+    const authBtn = document.getElementById('authBtn');
+    authBtn.addEventListener('click', function() {
+      this.innerHTML = "SYNCING PROTOCOL...";
+      this.style.opacity = "0.7";
+      setTimeout(() => {
+        this.innerHTML = "SUCCESS ✓ DATA SYNCED";
+        this.style.background = "rgba(34, 197, 94, 0.2)";
+        this.style.color = "#4ade80";
+        this.style.border = "1px solid #4ade80";
+        setTimeout(() => {
+          this.innerHTML = "INITIATE DATA SYNC";
+          this.style.background = "linear-gradient(135deg, #d4af37, #ffd700)";
+          this.style.color = "#0a0e27";
+          this.style.opacity = "1";
+        }, 2000);
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
